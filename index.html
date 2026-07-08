@@ -1,0 +1,721 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Examen de Simulación · Finanzas, Economía y Toma de Decisiones</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700;9..144,900&family=Work+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --azul-noche:#0a1830;
+    --azul-bandera:#00348a;
+    --azul-bandera-2:#0046b8;
+    --rojo-bandera:#cf142b;
+    --amarillo-estrella:#f7d116;
+    --blanco:#f7f8fa;
+    --gris-magneto:#6d7280;
+    --gris-magneto-claro:#9a9eab;
+    --gris-magneto-osc:#3a3d47;
+    --card-bg:#101f3d;
+    --card-border:#26355c;
+    --texto-suave:#c7cbdb;
+  }
+
+  *{ box-sizing:border-box; }
+
+  html,body{
+    margin:0; padding:0;
+    background:
+      radial-gradient(1px 1px at 12% 18%, #ffffff 0, transparent 100%),
+      radial-gradient(1px 1px at 28% 74%, #ffffff 0, transparent 100%),
+      radial-gradient(1.5px 1.5px at 41% 32%, #ffffff 0, transparent 100%),
+      radial-gradient(1px 1px at 63% 8%, #ffffff 0, transparent 100%),
+      radial-gradient(1px 1px at 77% 63%, #ffffff 0, transparent 100%),
+      radial-gradient(1.5px 1.5px at 85% 22%, #ffffff 0, transparent 100%),
+      radial-gradient(1px 1px at 6% 55%, #ffffff 0, transparent 100%),
+      radial-gradient(1px 1px at 94% 82%, #ffffff 0, transparent 100%),
+      radial-gradient(1.5px 1.5px at 52% 90%, #ffffff 0, transparent 100%),
+      radial-gradient(1px 1px at 35% 5%, #ffffff 0, transparent 100%),
+      linear-gradient(180deg, var(--azul-noche) 0%, #0d2044 45%, #0a1830 100%);
+    background-attachment: fixed;
+    color: var(--blanco);
+    font-family: 'Work Sans', sans-serif;
+    line-height:1.5;
+  }
+
+  .envoltura{ max-width: 880px; margin: 0 auto; padding: 0 20px 90px; }
+
+  /* ---------- ENCABEZADO ---------- */
+  header.hero{
+    padding: 56px 0 34px;
+    text-align:center;
+    position:relative;
+  }
+  .constelacion{
+    width: 128px; height:128px; margin: 0 auto 22px;
+    position:relative;
+  }
+  .constelacion .estrella{
+    position:absolute; width:14px; height:14px; left:50%; top:50%;
+    transform-origin: 0 0;
+    color: var(--amarillo-estrella);
+    font-size:16px;
+    filter: drop-shadow(0 0 6px rgba(247,209,22,0.65));
+  }
+  header.hero h1{
+    font-family:'Fraunces', serif;
+    font-weight:700;
+    font-size: clamp(28px, 4.4vw, 42px);
+    letter-spacing: 0.3px;
+    margin: 0 0 10px;
+    background: linear-gradient(92deg, #ffffff 0%, var(--amarillo-estrella) 55%, #ffffff 100%);
+    -webkit-background-clip:text; background-clip:text; color:transparent;
+  }
+  header.hero p.subt{
+    color: var(--texto-suave);
+    font-size:15.5px;
+    max-width:560px;
+    margin: 0 auto;
+  }
+  .franja-bandera{
+    height:8px; width:100%; max-width:340px; margin: 26px auto 0;
+    border-radius:6px; overflow:hidden;
+    display:flex;
+  }
+  .franja-bandera span{ flex:1; }
+  .franja-bandera .b1{ background:var(--azul-bandera-2); }
+  .franja-bandera .w{ background:#ffffff; }
+  .franja-bandera .r{ background:var(--rojo-bandera); }
+
+  /* ---------- FICHA DE IDENTIFICACIÓN ---------- */
+  .ficha{
+    background: linear-gradient(155deg, rgba(109,114,128,0.22), rgba(16,31,61,0.55));
+    border: 1px solid var(--card-border);
+    border-radius: 14px;
+    padding: 22px 24px;
+    margin: 28px 0 42px;
+    backdrop-filter: blur(2px);
+  }
+  .ficha label{
+    display:block;
+    font-size:12.5px;
+    letter-spacing:0.09em;
+    text-transform:uppercase;
+    color: var(--amarillo-estrella);
+    margin-bottom:8px;
+    font-weight:600;
+  }
+  .ficha input[type=text]{
+    width:100%;
+    padding: 12px 14px;
+    font-size:16px;
+    font-family:'Work Sans',sans-serif;
+    background: rgba(255,255,255,0.06);
+    border: 1px solid var(--gris-magneto);
+    border-radius: 9px;
+    color: var(--blanco);
+    outline:none;
+    transition: border-color .18s, box-shadow .18s;
+  }
+  .ficha input[type=text]:focus{
+    border-color: var(--amarillo-estrella);
+    box-shadow: 0 0 0 3px rgba(247,209,22,0.18);
+  }
+  .ficha .aviso{
+    font-size:12.5px; color:var(--gris-magneto-claro); margin-top:8px;
+  }
+
+  /* ---------- BLOQUES ---------- */
+  .bloque{ margin-bottom: 46px; }
+  .bloque-cabecera{
+    display:flex; align-items:center; gap:12px;
+    padding: 14px 18px;
+    border-radius: 11px 11px 0 0;
+    background: linear-gradient(90deg, var(--azul-bandera) 0%, var(--azul-bandera-2) 100%);
+    border-bottom: 3px solid var(--amarillo-estrella);
+  }
+  .bloque-num{
+    width:34px; height:34px; flex:0 0 auto;
+    border-radius:50%;
+    background: var(--amarillo-estrella);
+    color: var(--azul-noche);
+    font-family:'Fraunces',serif; font-weight:700; font-size:16px;
+    display:flex; align-items:center; justify-content:center;
+  }
+  .bloque-cabecera h2{
+    font-family:'Fraunces', serif;
+    font-size: 18.5px;
+    margin:0;
+    font-weight:600;
+  }
+  .bloque-cabecera .enfoque{
+    font-size:11.5px; color: rgba(255,255,255,0.75);
+    margin-top:2px; font-weight:400; font-family:'Work Sans',sans-serif;
+  }
+  .bloque-cuerpo{
+    background: var(--card-bg);
+    border: 1px solid var(--card-border);
+    border-top:none;
+    border-radius: 0 0 11px 11px;
+    padding: 6px 22px 10px;
+  }
+
+  /* ---------- PREGUNTAS ---------- */
+  .pregunta{
+    padding: 20px 0;
+    border-bottom: 1px dashed var(--gris-magneto-osc);
+  }
+  .pregunta:last-child{ border-bottom:none; }
+  .pregunta .enunciado{
+    font-size:15.5px;
+    font-weight:600;
+    color:#eef0f6;
+    margin: 0 0 14px;
+  }
+  .pregunta .enunciado .no{
+    color: var(--amarillo-estrella);
+    font-family:'Fraunces',serif;
+    margin-right:6px;
+  }
+  .opciones{ display:flex; flex-direction:column; gap:9px; }
+  .opcion{
+    display:flex; align-items:flex-start; gap:11px;
+    padding: 10px 13px;
+    border-radius: 9px;
+    border: 1px solid transparent;
+    background: rgba(255,255,255,0.03);
+    cursor:pointer;
+    transition: background .15s, border-color .15s;
+  }
+  .opcion:hover{ background: rgba(247,209,22,0.07); border-color: rgba(247,209,22,0.3); }
+  .opcion input{ margin-top:3px; accent-color: var(--amarillo-estrella); flex:0 0 auto; }
+  .opcion span{ font-size:14.5px; color: var(--texto-suave); }
+  .opcion.marcada{ background: rgba(247,209,22,0.12); border-color: var(--amarillo-estrella); }
+  .opcion.marcada span{ color:#fff; }
+
+  .opcion.correcta{ background: rgba(46,160,90,0.16); border-color:#2ea05a; }
+  .opcion.incorrecta{ background: rgba(207,20,43,0.16); border-color: var(--rojo-bandera); }
+
+  /* ---------- ENVIAR ---------- */
+  .zona-envio{
+    text-align:center;
+    margin-top: 12px;
+  }
+  #btnEnviar{
+    font-family:'Fraunces', serif;
+    font-weight:700;
+    font-size:16.5px;
+    padding: 15px 42px;
+    border:none;
+    border-radius: 50px;
+    background: linear-gradient(90deg, var(--amarillo-estrella), #ffcf3d);
+    color: var(--azul-noche);
+    cursor:pointer;
+    box-shadow: 0 8px 24px rgba(247,209,22,0.28);
+    transition: transform .15s, box-shadow .15s;
+  }
+  #btnEnviar:hover{ transform: translateY(-2px); box-shadow: 0 12px 30px rgba(247,209,22,0.4); }
+  #btnEnviar:active{ transform: translateY(0); }
+  .zona-envio p.falta{
+    color: var(--rojo-bandera); font-size:13.5px; margin-top:12px; font-weight:600;
+    min-height:18px;
+  }
+
+  /* ---------- RESULTADOS ---------- */
+  #resultados{
+    display:none;
+    margin-top: 46px;
+    text-align:center;
+    background: linear-gradient(160deg, rgba(0,52,138,0.55), rgba(16,31,61,0.85));
+    border: 1px solid var(--amarillo-estrella);
+    border-radius: 18px;
+    padding: 40px 26px 34px;
+    position:relative;
+    overflow:hidden;
+  }
+  #resultados::before{
+    content:"";
+    position:absolute; inset:0;
+    background:
+      radial-gradient(1.5px 1.5px at 15% 20%, #fff 0, transparent 100%),
+      radial-gradient(1px 1px at 80% 15%, #fff 0, transparent 100%),
+      radial-gradient(1.5px 1.5px at 60% 80%, #fff 0, transparent 100%),
+      radial-gradient(1px 1px at 30% 88%, #fff 0, transparent 100%),
+      radial-gradient(1.5px 1.5px at 92% 60%, #fff 0, transparent 100%);
+    opacity:.7; pointer-events:none;
+  }
+  #resultados h3{
+    font-family:'Fraunces', serif; font-weight:700;
+    font-size: 15px; letter-spacing:0.1em; text-transform:uppercase;
+    color: var(--gris-magneto-claro); margin:0 0 6px;
+  }
+  #resultados .nombre-resultado{
+    font-family:'Fraunces', serif; font-size:22px; color:#fff; margin-bottom:20px;
+  }
+  #resultados .puntaje{
+    font-family:'Fraunces', serif;
+    font-size: 64px; font-weight:900;
+    color: var(--amarillo-estrella);
+    line-height:1;
+    text-shadow: 0 0 24px rgba(247,209,22,0.4);
+  }
+  #resultados .sobre{
+    font-size:15px; color: var(--texto-suave); margin: 6px 0 22px;
+  }
+  #resultados .franja-bandera{ margin: 0 auto 22px; }
+  #resultados .mensaje{
+    max-width:480px; margin: 0 auto; font-size:14.5px; color:#eef0f6;
+    background: rgba(255,255,255,0.05);
+    border-left: 3px solid var(--amarillo-estrella);
+    padding: 14px 18px; border-radius: 8px; text-align:left;
+  }
+  #resultados .desglose{
+    display:grid; grid-template-columns: repeat(auto-fit,minmax(150px,1fr));
+    gap:12px; margin: 26px auto 0; max-width:640px;
+  }
+  #resultados .desglose div{
+    background: rgba(109,114,128,0.18);
+    border:1px solid var(--gris-magneto);
+    border-radius:10px; padding:12px 8px;
+  }
+  #resultados .desglose .num{ font-family:'Fraunces',serif; font-size:22px; color:#fff; }
+  #resultados .desglose .lbl{ font-size:11px; color: var(--gris-magneto-claro); margin-top:2px; }
+
+  footer.pie{
+    text-align:center; margin-top:50px;
+    color: var(--gris-magneto-claro); font-size:12px;
+  }
+
+  @media (max-width:560px){
+    .bloque-cabecera h2{ font-size:16px; }
+    #resultados .puntaje{ font-size:50px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="envoltura">
+
+  <header class="hero">
+    <div class="constelacion" id="constelacion"></div>
+    <h1>Examen de Simulación</h1>
+    <p class="subt">Finanzas, Economía y Toma de Decisiones para la Vida Real — AFORE, mercado inmobiliario, posturas económicas y valor de la mercancía.</p>
+    <div class="franja-bandera"><span class="b1"></span><span class="w"></span><span class="r"></span><span class="w"></span><span class="b1"></span></div>
+  </header>
+
+  <div class="ficha">
+    <label for="nombreAlumno">Nombre del alumno</label>
+    <input type="text" id="nombreAlumno" placeholder="Escribe tu nombre completo">
+    <p class="aviso">Tu nombre aparecerá en el resultado final del examen.</p>
+  </div>
+
+  <form id="formExamen"></form>
+
+  <div class="zona-envio">
+    <button type="button" id="btnEnviar">Enviar examen y calcular calificación</button>
+    <p class="falta" id="avisoFalta"></p>
+  </div>
+
+  <section id="resultados">
+    <h3>Resultado del examen</h3>
+    <div class="nombre-resultado" id="nombreResultado">—</div>
+    <div class="puntaje" id="puntajeNumero">0</div>
+    <div class="sobre" id="puntajeSobre">de 100</div>
+    <div class="franja-bandera"><span class="b1"></span><span class="w"></span><span class="r"></span><span class="w"></span><span class="b1"></span></div>
+    <div class="mensaje" id="mensajeResultado"></div>
+    <div class="desglose" id="desgloseBloques"></div>
+  </section>
+
+  <footer class="pie">Examen de simulación · uso educativo</footer>
+</div>
+
+<script>
+/* ---------- Constelación decorativa de 10 estrellas (islas de Cabo Verde) ---------- */
+(function(){
+  const cont = document.getElementById('constelacion');
+  const total = 10;
+  for(let i=0;i<total;i++){
+    const ang = (i/total) * 2*Math.PI;
+    const r = 52;
+    const x = Math.cos(ang)*r;
+    const y = Math.sin(ang)*r;
+    const s = document.createElement('div');
+    s.className='estrella';
+    s.textContent='★';
+    s.style.transform = `translate(${x}px, ${y}px)`;
+    cont.appendChild(s);
+  }
+})();
+
+/* ---------- Banco de preguntas ---------- */
+const bloques = [
+  {
+    titulo: "Bloque 1: Simulador de AFORE y Planificación del Retiro",
+    enfoque: "Enfoque teórico e intuitivo",
+    preguntas: [
+      {
+        texto: "¿Cuál es la función principal de una AFORE (Administradora de Fondos para el Retiro)?",
+        opciones: [
+          "Otorgar créditos hipotecarios a tasa preferencial para la compra de vivienda usada.",
+          "Administrar e invertir los recursos que los trabajadores ahorran a lo largo de su vida laboral para su retiro.",
+          "Fijar la tasa de interés interbancaria para controlar la inflación nacional.",
+          "Cubrir directamente los gastos médicos de los derechohabientes del IMSS."
+        ],
+        correcta: 1
+      },
+      {
+        texto: "Si una persona empieza a cotizar formalmente a los 24 años, ¿por qué el ahorro temprano produce una diferencia tan grande en su pensión frente a alguien que inicia a los 45?",
+        opciones: [
+          "Porque el gobierno otorga un bono único a quienes cotizan antes de los 25 años.",
+          "Por el efecto del interés compuesto: los rendimientos generados se reinvierten y generan nuevos rendimientos durante más décadas.",
+          "Porque las comisiones de las AFORE bajan automáticamente conforme aumenta la edad del cotizante.",
+          "Porque la ley obliga a congelar el salario base de cotización de los trabajadores jóvenes."
+        ],
+        correcta: 1
+      },
+      {
+        texto: "¿Cuál es el impacto directo de no realizar aportaciones voluntarias a la AFORE durante la vida laboral?",
+        opciones: [
+          "Se pierde de forma inmediata el derecho a los servicios médicos del IMSS.",
+          "La tasa de reemplazo (porcentaje del último sueldo con el que te jubilas) será baja, obligando a reducir el nivel de vida en la vejez.",
+          "La AFORE aplica un cobro mensual adicional directamente sobre la nómina del trabajador.",
+          "El patrón queda exento de realizar las aportaciones obligatorias que marca la ley."
+        ],
+        correcta: 1
+      },
+      {
+        texto: "¿Qué ocurre con los recursos de la cuenta individual si un trabajador pasa un periodo prolongado en la informalidad o por cuenta propia?",
+        opciones: [
+          "Los fondos acumulados se confiscan y pasan a un fondo general administrado por el Estado.",
+          "El dinero sigue siendo del trabajador y continúa generando rendimientos (o minusvalías) según la SIEFORE, aunque sin nuevas aportaciones el crecimiento se frena.",
+          "La cuenta se congela y una comisión por inactividad la extingue en menos de cinco años.",
+          "El saldo se transfiere de forma automática a una cuenta bancaria tradicional sin generar ganancias."
+        ],
+        correcta: 1
+      },
+      {
+        texto: "Al comparar AFOREs para elegir la mejor opción, ¿qué variables se deben considerar para obtener el rendimiento neto?",
+        opciones: [
+          "Se resta el salario bruto del trabajador y se suma la inflación anualizada del periodo.",
+          "Se toma el rendimiento bruto generado por las inversiones de la SIEFORE y se le resta la comisión por administración que cobra la AFORE.",
+          "Se suman las aportaciones patronales y se restan los impuestos al consumo general.",
+          "Se multiplica el interés simple por los años cotizados y se resta el costo de la canasta básica."
+        ],
+        correcta: 1
+      }
+    ]
+  },
+  {
+    titulo: "Bloque 2: Elecciones Económicas y Posturas Sociales",
+    enfoque: "Enfoque teórico e intuitivo",
+    preguntas: [
+      {
+        texto: "Desde una perspectiva económica de izquierda tradicional, ¿cuál es el mecanismo principal para reducir la desigualdad socioeconómica?",
+        opciones: [
+          "La desregulación total de los mercados financieros y la eliminación de aranceles al comercio exterior.",
+          "La intervención del Estado mediante políticas fiscales progresivas y el fortalecimiento de servicios públicos gratuitos.",
+          "La privatización de la seguridad social y la educación para incentivar la competencia de precios.",
+          "La reducción del gasto público y tasas de interés altas para desincentivar el consumo de lujo."
+        ],
+        correcta: 1
+      },
+      {
+        texto: "Un modelo económico alineado con posturas de derecha o liberalismo económico argumenta que el bienestar social se maximiza principalmente mediante:",
+        opciones: [
+          "El control estricto de precios de todos los productos de consumo masivo.",
+          "La libre competencia, la protección a la propiedad privada, la reducción de la carga fiscal y la mínima intervención gubernamental en los negocios.",
+          "La nacionalización de las industrias estratégicas y la planificación centralizada de la producción.",
+          "Subsidios universales financiados mediante emisión monetaria directa."
+        ],
+        correcta: 1
+      },
+      {
+        texto: "¿Qué repercusión macroeconómica suele argumentarse en contra de una política de emisión monetaria excesiva para financiar programas sociales?",
+        opciones: [
+          "Un aumento descontrolado del valor de la moneda nacional frente a divisas extranjeras.",
+          "Un proceso inflacionario en el que el exceso de dinero en circulación supera la oferta real de bienes y servicios, reduciendo el poder adquisitivo.",
+          "La desaparición de los costos variables de las empresas manufactureras.",
+          "Un incremento automático en la capacidad de endeudamiento de las familias sin necesidad de más ingresos."
+        ],
+        correcta: 1
+      },
+      {
+        texto: "¿Cuál es una de las tensiones financieras críticas del \"Estado de Bienestar\" en países con envejecimiento demográfico?",
+        opciones: [
+          "La disminución constante de la inflación que reduce los ingresos de las telecomunicaciones.",
+          "La presión fiscal elevada sobre una población económicamente activa decreciente para sostener pensiones y salud de una población adulta mayor creciente.",
+          "La sobreproducción de mercancías de lujo que satura los mercados locales.",
+          "La falta de incentivos para desarrollar herramientas de gamificación educativa."
+        ],
+        correcta: 1
+      }
+    ]
+  },
+  {
+    titulo: "Bloque 3: Simulador de Bienes Raíces y Dinámicas Urbanas",
+    enfoque: "Enfoque teórico e intuitivo",
+    preguntas: [
+      {
+        texto: "¿En qué consiste la \"gentrificación\" y cuál es su impacto directo en los residentes originarios de un barrio?",
+        opciones: [
+          "Es la descentralización de servicios gubernamentales hacia zonas rurales, que abarata el costo de terrenos céntricos.",
+          "Es un proceso de transformación urbana en el que la llegada de población de mayores ingresos eleva rentas y costo de vida, desplazando a los habitantes de menores recursos.",
+          "Es la demolición de zonas industriales para convertirlas exclusivamente en parques de acceso restringido.",
+          "Es el congelamiento legal del margen de ganancia de las inmobiliarias transnacionales."
+        ],
+        correcta: 1
+      },
+      {
+        texto: "¿Qué es un \"cartel inmobiliario\" y cómo afecta a quienes buscan su primera renta o compra de vivienda?",
+        opciones: [
+          "Es una asociación de inquilinos que negocia rebajas masivas en cuotas de mantenimiento.",
+          "Es una colusión entre desarrolladores y/o autoridades para manipular la oferta de suelo, saltarse normativas y fijar precios artificialmente altos en el mercado habitacional.",
+          "Es un sistema digital que subasta departamentos al costo de producción para eliminar la especulación.",
+          "Es una política de zonificación ecológica que prohíbe los desarrollos verticales."
+        ],
+        correcta: 1
+      },
+      {
+        texto: "Los \"especuladores inmobiliarios\" compran terrenos sin intención de habitarlos o desarrollarlos de inmediato. ¿Cuál es el motor económico detrás de esta práctica?",
+        opciones: [
+          "Maximizar el bienestar comunitario reteniendo infraestructura pública obsoleta.",
+          "Esperar a que la plusvalía urbana del entorno (generada por inversión pública o de terceros) eleve el precio del suelo para revender con alto margen sin haber agregado valor directo.",
+          "Cumplir normativas de distribución equitativa de la riqueza habitacional.",
+          "Reducir la tasa de explotación laboral de los obreros de la construcción."
+        ],
+        correcta: 1
+      },
+      {
+        texto: "¿Cómo influye la escasez artificial de suelo urbanizable en el precio final de los departamentos en zonas céntricas?",
+        opciones: [
+          "Mantiene los precios estables debido a la reducción del margen de los constructores.",
+          "Presiona los precios al alza, ya que la demanda supera ampliamente a la oferta limitada, convirtiendo a la vivienda en un bien de difícil acceso para las clases trabajadoras.",
+          "Reduce los costos fijos de las agencias de corretaje y dinamiza la economía de zonas periféricas.",
+          "Provoca una caída generalizada en el retorno de inversión de los fideicomisos inmobiliarios."
+        ],
+        correcta: 1
+      },
+      {
+        texto: "En una subasta pública derivada de un remate bancario, ¿cuál es el principal riesgo que debe considerar un comprador?",
+        opciones: [
+          "Que la tasa de interés compuesto de los bancos disminuya antes del cierre de la operación.",
+          "Que el inmueble presente problemas legales (litigios pendientes), ocupación por terceros o vicios ocultos que requieran gastos y tiempo adicionales.",
+          "Que el gobierno expropie el terreno automáticamente al día siguiente de la compra.",
+          "La imposibilidad absoluta de revender el bien en un plazo menor a cincuenta años."
+        ],
+        correcta: 1
+      }
+    ]
+  },
+  {
+    titulo: "Bloque 4: Valor de la Mercancía y Plusvalía Laboral",
+    enfoque: "Análisis teórico y práctico",
+    preguntas: [
+      {
+        texto: "Un analista de sistemas genera soluciones con valor estimado de $5,200 diarios (W). La empresa le paga un salario de $1,300 diarios (v). ¿Cuál es la plusvalía diaria retenida por la empresa?",
+        opciones: ["$6,500", "$3,900", "$4,000", "$1,300"],
+        correcta: 1
+      },
+      {
+        texto: "Un obrero produce en su estación mercancías por valor de $4,800 en una jornada. La tasa de explotación (plusvalía / salario) es igual a 4 (400%). ¿Cuál es el salario que recibe el obrero?",
+        opciones: ["$960", "$1,200", "$800", "$1,600"],
+        correcta: 0
+      },
+      {
+        texto: "Un docente imparte clases a 35 estudiantes, cuya matrícula genera un valor de $220 por hora de servicio. Si el salario que percibe el docente es de $150 por hora, calcula la plusvalía por hora que extrae la institución.",
+        opciones: ["$7,550 por hora", "$150 por hora", "$7,700 por hora", "$220 por hora"],
+        correcta: 0
+      },
+      {
+        texto: "En un taller de costura, el salario pagado a una costurera es de $350 diarios y la plusvalía obtenida es de $700 diarios. ¿Cuál es la tasa de explotación expresada en porcentaje?",
+        opciones: ["50%", "200%", "350%", "700%"],
+        correcta: 1
+      },
+      {
+        texto: "Caso de Margen Bruto: un emprendedor vende bolsos artesanales a $2,000 cada uno. El costo directo de producción es de $1,200. Calcula el porcentaje de Margen Bruto que retiene el negocio.",
+        opciones: ["40%", "60%", "167%", "20%"],
+        correcta: 0
+      },
+      {
+        texto: "Caso de Markup: un comerciante compra pares de tenis a $700 el par. Decide aplicar un markup del 40% sobre el costo. ¿Cuál debe ser el precio de venta final?",
+        opciones: ["$980", "$1,120", "$280", "$900"],
+        correcta: 0
+      },
+      {
+        texto: "Caso de Punto de Equilibrio: los costos fijos mensuales de una cafetería son de $18,000. Cada taza se vende en $60 y el costo variable unitario es de $20. ¿Cuántas tazas se deben vender al mes para no ganar ni perder?",
+        opciones: ["450 unidades", "300 unidades", "900 unidades", "600 unidades"],
+        correcta: 0
+      },
+      {
+        texto: "Caso de ROI: un egresado invierte $25,000 en equipo de audio profesional. Al cabo de un año reporta una ganancia neta total de $32,500. Calcula el ROI porcentual anualizado.",
+        opciones: ["130%", "30%", "77%", "23%"],
+        correcta: 0
+      },
+      {
+        texto: "Caso de Interés Compuesto: se deposita un capital inicial de $18,000 en una cuenta con tasa preferencial del 10% anual (capitalización anual), sin retiros ni depósitos adicionales, durante 4 años. ¿Cuál será el monto total acumulado?",
+        opciones: ["$26,353.80", "$25,200.00", "$21,600.00", "$28,800.00"],
+        correcta: 0
+      },
+      {
+        texto: "La regla del 72: con una tasa anual del 8%, ¿en cuántos años se duplica el capital aproximadamente?",
+        opciones: ["9 años", "8 años", "6 años", "12 años"],
+        correcta: 0
+      },
+      {
+        texto: "Capacidad de endeudamiento: tienes ingresos de $16,000 al mes y gastos de $11,000. Si el pago máximo de deuda recomendado equivale al 35% del ingreso disponible, ¿cuál es ese pago mensual sugerido?",
+        opciones: ["$1,750", "$1,400", "$2,000", "$1,050"],
+        correcta: 0
+      }
+    ]
+  }
+];
+
+/* ---------- Construcción dinámica del formulario ---------- */
+const form = document.getElementById('formExamen');
+let contadorGlobal = 0;
+
+bloques.forEach((bloque, bi) => {
+  const secc = document.createElement('div');
+  secc.className = 'bloque';
+
+  const cab = document.createElement('div');
+  cab.className = 'bloque-cabecera';
+  cab.innerHTML = `
+    <div class="bloque-num">${bi+1}</div>
+    <div>
+      <h2>${bloque.titulo}</h2>
+      <div class="enfoque">${bloque.enfoque}</div>
+    </div>`;
+  secc.appendChild(cab);
+
+  const cuerpo = document.createElement('div');
+  cuerpo.className = 'bloque-cuerpo';
+
+  bloque.preguntas.forEach((p, pi) => {
+    contadorGlobal++;
+    const qDiv = document.createElement('div');
+    qDiv.className = 'pregunta';
+    qDiv.dataset.bloque = bi;
+    qDiv.dataset.pregunta = pi;
+
+    const enun = document.createElement('p');
+    enun.className = 'enunciado';
+    enun.innerHTML = `<span class="no">${contadorGlobal}.</span>${p.texto}`;
+    qDiv.appendChild(enun);
+
+    const opsDiv = document.createElement('div');
+    opsDiv.className = 'opciones';
+
+    const letras = ['a','b','c','d'];
+    p.opciones.forEach((op, oi) => {
+      const label = document.createElement('label');
+      label.className = 'opcion';
+      label.innerHTML = `
+        <input type="radio" name="b${bi}p${pi}" value="${oi}">
+        <span>${letras[oi]}) ${op}</span>`;
+      opsDiv.appendChild(label);
+
+      label.querySelector('input').addEventListener('change', () => {
+        opsDiv.querySelectorAll('.opcion').forEach(o => o.classList.remove('marcada'));
+        label.classList.add('marcada');
+      });
+    });
+
+    qDiv.appendChild(opsDiv);
+    cuerpo.appendChild(qDiv);
+  });
+
+  secc.appendChild(cuerpo);
+  form.appendChild(secc);
+});
+
+/* ---------- Calificación ---------- */
+document.getElementById('btnEnviar').addEventListener('click', () => {
+  const nombre = document.getElementById('nombreAlumno').value.trim();
+  const aviso = document.getElementById('avisoFalta');
+
+  if(!nombre){
+    aviso.textContent = 'Por favor escribe tu nombre antes de enviar el examen.';
+    document.getElementById('nombreAlumno').focus();
+    return;
+  }
+
+  let totalPreguntas = 0;
+  let sinResponder = 0;
+
+  bloques.forEach((bloque, bi) => {
+    bloque.preguntas.forEach((p, pi) => {
+      totalPreguntas++;
+      const marcada = form.querySelector(`input[name="b${bi}p${pi}"]:checked`);
+      if(!marcada) sinResponder++;
+    });
+  });
+
+  if(sinResponder > 0){
+    aviso.textContent = `Te faltan ${sinResponder} pregunta(s) por responder.`;
+    return;
+  }
+
+  aviso.textContent = '';
+
+  let aciertos = 0;
+  const desglosePorBloque = bloques.map(() => ({aciertos:0, total:0}));
+
+  bloques.forEach((bloque, bi) => {
+    bloque.preguntas.forEach((p, pi) => {
+      desglosePorBloque[bi].total++;
+      const qDiv = form.querySelector(`.pregunta[data-bloque="${bi}"][data-pregunta="${pi}"]`);
+      const opciones = qDiv.querySelectorAll('.opcion');
+      const marcada = form.querySelector(`input[name="b${bi}p${pi}"]:checked`);
+      const valorMarcado = parseInt(marcada.value, 10);
+
+      opciones.forEach((op, oi) => {
+        if(oi === p.correcta) op.classList.add('correcta');
+        if(oi === valorMarcado && valorMarcado !== p.correcta) op.classList.add('incorrecta');
+      });
+
+      if(valorMarcado === p.correcta){
+        aciertos++;
+        desglosePorBloque[bi].aciertos++;
+      }
+    });
+  });
+
+  const calificacion = Math.round((aciertos / totalPreguntas) * 100);
+
+  document.getElementById('nombreResultado').textContent = nombre;
+  document.getElementById('puntajeNumero').textContent = calificacion;
+  document.getElementById('puntajeSobre').textContent = `de 100 · ${aciertos} de ${totalPreguntas} respuestas correctas`;
+
+  let mensaje = '';
+  if(calificacion >= 90){
+    mensaje = 'Dominio sobresaliente. Comprendes con solidez cómo interactúan el ahorro para el retiro, las dinámicas del mercado inmobiliario, las posturas económicas y el cálculo financiero aplicado.';
+  } else if(calificacion >= 75){
+    mensaje = 'Buen desempeño. Tienes una base firme; conviene repasar los bloques con menor puntaje para afinar los conceptos de cálculo financiero y economía política.';
+  } else if(calificacion >= 60){
+    mensaje = 'Desempeño aceptable. Hay conceptos clave que conviene reforzar, sobre todo en los ejercicios prácticos de plusvalía, margen y punto de equilibrio.';
+  } else {
+    mensaje = 'Es momento de repasar a fondo los cuatro bloques: AFORE y retiro, posturas económicas, mercado inmobiliario y valor de la mercancía, antes de presentar de nuevo.';
+  }
+  document.getElementById('mensajeResultado').textContent = mensaje;
+
+  const desgloseDiv = document.getElementById('desgloseBloques');
+  desgloseDiv.innerHTML = '';
+  bloques.forEach((bloque, bi) => {
+    const d = desglosePorBloque[bi];
+    const item = document.createElement('div');
+    item.innerHTML = `<div class="num">${d.aciertos}/${d.total}</div><div class="lbl">Bloque ${bi+1}</div>`;
+    desgloseDiv.appendChild(item);
+  });
+
+  const resultados = document.getElementById('resultados');
+  resultados.style.display = 'block';
+  document.getElementById('btnEnviar').disabled = true;
+  document.getElementById('btnEnviar').style.opacity = '0.5';
+  document.getElementById('btnEnviar').style.cursor = 'default';
+  resultados.scrollIntoView({behavior:'smooth', block:'start'});
+});
+</script>
+</body>
+</html>
